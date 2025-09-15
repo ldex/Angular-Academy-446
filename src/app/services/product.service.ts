@@ -41,8 +41,9 @@ export class ProductService {
     this.products$ = this.http
       .get<Product[]>(this.baseUrl, options)
       .pipe(
-        delay(1500),
-        tap(console.table)
+        delay(1500), // Démo.....
+        tap(console.table),
+        shareReplay()
       );
   }
 
